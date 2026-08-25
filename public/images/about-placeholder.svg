@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="About placeholder — students on stage at academic event">
+  <defs>
+    <linearGradient id="ab-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1d36"/>
+      <stop offset="60%" stop-color="#143156"/>
+      <stop offset="100%" stop-color="#0a1a2f"/>
+    </linearGradient>
+    <linearGradient id="ab-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <pattern id="ab-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity="0.08"/>
+    </pattern>
+    <radialGradient id="ab-spot" cx="50%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#eab308" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#ab-bg)"/>
+  <rect width="900" height="1100" fill="url(#ab-spot)"/>
+  <rect width="900" height="1100" fill="url(#ab-dots)"/>
+
+  <!-- Auditorium / stage silhouette -->
+  <g transform="translate(450 540)" opacity="0.95">
+    <!-- Stage platform -->
+    <rect x="-360" y="150" width="720" height="60" rx="8" fill="#132d55" stroke="url(#ab-gold)" stroke-width="2"/>
+    <rect x="-380" y="210" width="760" height="14" rx="4" fill="#0c2140" stroke="#1b3a6a" stroke-width="1"/>
+    <!-- Backdrop curtains -->
+    <path d="M-360 -220 L-360 150 Q-340 -30 -300 150 Q-270 -40 -230 150 Q-210 -30 -170 150 Q-140 -20 -100 150 L-100 -220 Z"
+          fill="#16335e" stroke="rgba(234,179,8,0.5)" stroke-width="1" opacity="0.85"/>
+    <path d="M100 -220 L100 150 Q130 -30 170 150 Q200 -20 240 150 Q270 -30 300 150 Q340 -40 360 150 L360 -220 Z"
+          fill="#16335e" stroke="rgba(234,179,8,0.5)" stroke-width="1" opacity="0.85"/>
+    <!-- Banner -->
+    <rect x="-260" y="-170" width="520" height="90" rx="10" fill="#0a1a2f" stroke="url(#ab-gold)" stroke-width="2"/>
+    <text x="0" y="-122" text-anchor="middle" fill="url(#ab-gold)" font-family="Georgia, serif" font-size="32" font-weight="800" letter-spacing="6">DLS NEXT GEN</text>
+    <text x="0" y="-98" text-anchor="middle" fill="#c9d8f3" font-family="Georgia, serif" font-size="14" font-weight="600" letter-spacing="8">ACADEMIC COMPETITIONS</text>
+
+    <!-- Speaker silhouette on stage -->
+    <g transform="translate(-80 -20)">
+      <!-- Podium -->
+      <rect x="-40" y="20" width="80" height="150" rx="6" fill="#123057" stroke="url(#ab-gold)" stroke-width="2"/>
+      <rect x="-50" y="10" width="100" height="14" rx="4" fill="url(#ab-gold)"/>
+      <rect x="-30" y="60" width="60" height="6" rx="2" fill="#224a80"/>
+      <rect x="-30" y="82" width="44" height="6" rx="2" fill="#224a80"/>
+      <!-- Person -->
+      <circle cx="0" cy="-30" r="30" fill="#0f2748" stroke="url(#ab-gold)" stroke-width="2"/>
+      <path d="M-40 0 Q-45 50 -32 60 L-22 50 L-16 30 L16 30 L22 50 L32 60 Q45 50 40 0 Z" fill="#132e57" stroke="url(#ab-gold)" stroke-width="2"/>
+      <!-- Mic -->
+      <rect x="36" y="-34" width="4" height="50" rx="1" fill="#eab308"/>
+      <circle cx="38" cy="-42" r="6" fill="#eab308"/>
+    </g>
+
+    <!-- Two additional student silhouettes standing -->
+    <g transform="translate(110 -10)">
+      <circle cx="0" cy="-40" r="26" fill="#0f2748" stroke="#274c82" stroke-width="2"/>
+      <path d="M-34 10 Q-40 70 -26 130 L-18 118 L-14 70 L14 70 L18 118 L26 130 Q40 70 34 10 Z" fill="#132e57" stroke="#274c82" stroke-width="2"/>
+    </g>
+    <g transform="translate(230 10)">
+      <circle cx="0" cy="-40" r="26" fill="#0f2748" stroke="#274c82" stroke-width="2"/>
+      <path d="M-34 10 Q-40 70 -26 130 L-18 118 L-14 70 L14 70 L18 118 L26 130 Q40 70 34 10 Z" fill="#142f5a" stroke="#274c82" stroke-width="2"/>
+      <!-- Trophy held -->
+      <rect x="22" y="-30" width="3" height="22" fill="url(#ab-gold)"/>
+      <path d="M12 -56 L36 -56 L32 -30 L16 -30 Z" fill="none" stroke="url(#ab-gold)" stroke-width="3"/>
+    </g>
+
+    <!-- Audience heads -->
+    <g opacity="0.55">
+      <g transform="translate(-380 310)">
+        <circle r="12" fill="#123057"/>
+        <rect x="-14" y="12" width="28" height="18" rx="4" fill="#0f2748"/>
+      </g>
+      <g transform="translate(-300 318)">
+        <circle r="14" fill="#123057"/>
+        <rect x="-16" y="14" width="32" height="20" rx="4" fill="#0f2748"/>
+      </g>
+      <g transform="translate(-210 310)">
+        <circle r="12" fill="#123057"/>
+        <rect x="-14" y="12" width="28" height="18" rx="4" fill="#0f2748"/>
+      </g>
+      <g transform="translate(-120 320)">
+        <circle r="14" fill="#123057"/>
+        <rect x="-16" y="14" width="32" height="20" rx="4" fill="#0f2748"/>
+      </g>
+      <g transform="translate(-30 310)">
+        <circle r="12" fill="#123057"/>
+        <rect x="-14" y="12" width="28" height="18" rx="4" fill="#0f2748"/>
+      </g>
+      <g transform="translate(60 322)">
+        <circle r="14" fill="#123057"/>
+        <rect x="-16" y="14" width="32" height="20" rx="4" fill="#0f2748"/>
+      </g>
+      <g transform="translate(150 312)">
+        <circle r="12" fill="#123057"/>
+        <rect x="-14" y="12" width="28" height="18" rx="4" fill="#0f2748"/>
+      </g>
+      <g transform="translate(240 320)">
+        <circle r="14" fill="#123057"/>
+        <rect x="-16" y="14" width="32" height="20" rx="4" fill="#0f2748"/>
+      </g>
+      <g transform="translate(330 310)">
+        <circle r="12" fill="#123057"/>
+        <rect x="-14" y="12" width="28" height="18" rx="4" fill="#0f2748"/>
+      </g>
+    </g>
+  </g>
+
+  <rect x="28" y="28" width="844" height="1044" rx="28" fill="none" stroke="rgba(234,179,8,0.22)" stroke-width="1.5"/>
+</svg>

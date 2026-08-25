@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Certificate placeholder — Participation / Winner / Appreciation certificate design">
+  <defs>
+    <linearGradient id="cert-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="cert-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <linearGradient id="cert-navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d427a"/>
+      <stop offset="100%" stop-color="#0a1a2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#cert-bg)"/>
+
+  <!-- Outer double border -->
+  <rect x="40" y="40" width="1120" height="820" rx="12" fill="none" stroke="url(#cert-navy)" stroke-width="3"/>
+  <rect x="64" y="64" width="1072" height="772" rx="8" fill="none" stroke="url(#cert-gold)" stroke-width="2"/>
+
+  <!-- Corner ornaments -->
+  <g stroke="url(#cert-gold)" stroke-width="2" fill="none">
+    <g transform="translate(120 120)">
+      <path d="M0 -60 L0 0 L60 0"/>
+      <path d="M10 -50 L10 10 L50 10"/>
+    </g>
+    <g transform="translate(1080 120)">
+      <path d="M0 -60 L0 0 L-60 0"/>
+      <path d="M-10 -50 L-10 10 L-50 10"/>
+    </g>
+    <g transform="translate(120 780)">
+      <path d="M0 60 L0 0 L60 0"/>
+      <path d="M10 50 L10 -10 L50 -10"/>
+    </g>
+    <g transform="translate(1080 780)">
+      <path d="M0 60 L0 0 L-60 0"/>
+      <path d="M-10 50 L-10 -10 L-50 -10"/>
+    </g>
+  </g>
+
+  <g transform="translate(600 450)">
+    <!-- Top Brand -->
+    <text x="0" y="-320" text-anchor="middle" fill="url(#cert-navy)" font-family="Georgia, serif" font-size="22" font-weight="700" letter-spacing="12">CERTIFICATE</text>
+    <line x1="-220" y1="-292" x2="220" y2="-292" stroke="url(#cert-gold)" stroke-width="2"/>
+    <text x="0" y="-240" text-anchor="middle" fill="url(#cert-navy)" font-family="Georgia, serif" font-size="54" font-weight="900" letter-spacing="4">OF ACHIEVEMENT</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="-160" text-anchor="middle" fill="#1d427a" font-family="Georgia, serif" font-size="18" font-style="italic">
+      This certificate is proudly presented to
+    </text>
+
+    <!-- Name underline -->
+    <line x1="-320" y1="-80" x2="320" y2="-80" stroke="url(#cert-gold)" stroke-width="2"/>
+    <text x="0" y="-100" text-anchor="middle" fill="url(#cert-navy)" font-family="Georgia, serif" font-size="44" font-weight="700">Student Name</text>
+
+    <!-- Body -->
+    <text x="0" y="-20" text-anchor="middle" fill="#1d427a" font-family="Georgia, serif" font-size="18">
+      in recognition of participation and outstanding demonstration of
+    </text>
+    <text x="0" y="18" text-anchor="middle" fill="url(#cert-gold)" font-family="Georgia, serif" font-size="28" font-weight="800" letter-spacing="2">
+      TALENT · DEDICATION · EXCELLENCE
+    </text>
+    <text x="0" y="64" text-anchor="middle" fill="#1d427a" font-family="Georgia, serif" font-size="16">
+      at DLS NEXT GEN competitions and activities.
+    </text>
+
+    <!-- Gold seal / emblem -->
+    <g transform="translate(0 130)">
+      <circle r="58" fill="none" stroke="url(#cert-gold)" stroke-width="3"/>
+      <circle r="46" fill="none" stroke="url(#cert-gold)" stroke-width="1.5"/>
+      <circle r="34" fill="#0a1a2f"/>
+      <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="12" font-weight="800" letter-spacing="4">DLS</text>
+      <text x="0" y="14" text-anchor="middle" fill="url(#cert-gold)" font-family="Georgia, serif" font-size="9" font-weight="700" letter-spacing="4">NEXT GEN</text>
+      <!-- Laurel wreath -->
+      <path d="M-80 0 Q-80 -90 -20 -96" fill="none" stroke="url(#cert-gold)" stroke-width="3"/>
+      <path d="M80 0 Q80 -90 20 -96" fill="none" stroke="url(#cert-gold)" stroke-width="3"/>
+      <g fill="url(#cert-gold)">
+        <polygon points="-78,-60 -70,-52 -74,-44"/>
+        <polygon points="-70,-30 -62,-22 -66,-14"/>
+        <polygon points="78,-60 70,-52 74,-44"/>
+        <polygon points="70,-30 62,-22 66,-14"/>
+      </g>
+    </g>
+
+    <!-- Signature lines -->
+    <g transform="translate(-240 280)">
+      <line x1="0" y1="0" x2="180" y2="0" stroke="#0a1a2f" stroke-width="1.5"/>
+      <text x="90" y="24" text-anchor="middle" fill="#0a1a2f" font-family="Georgia, serif" font-size="12" font-weight="700" letter-spacing="2">AUTHORIZED SIGNATORY</text>
+      <text x="90" y="44" text-anchor="middle" fill="#1d427a" font-family="Georgia, serif" font-size="11" opacity="0.8">DLS NEXT GEN</text>
+    </g>
+    <g transform="translate(60 280)">
+      <line x1="0" y1="0" x2="180" y2="0" stroke="#0a1a2f" stroke-width="1.5"/>
+      <text x="90" y="24" text-anchor="middle" fill="#0a1a2f" font-family="Georgia, serif" font-size="12" font-weight="700" letter-spacing="2">DATE</text>
+      <text x="90" y="44" text-anchor="middle" fill="#1d427a" font-family="Georgia, serif" font-size="11" opacity="0.8">Official Seal</text>
+    </g>
+
+    <!-- Branded corner tag -->
+    <g transform="translate(0 340)">
+      <text x="0" y="0" text-anchor="middle" fill="#0a1a2f" font-family="Georgia, serif" font-size="11" letter-spacing="6" opacity="0.65">SAMPLE · DEVELOPMENT PLACEHOLDER</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap");
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans text-navy-800 bg-white antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold text-navy-900;
+  }
+
+  h1 {
+    @apply text-h1 sm:text-display-2 lg:text-display-1;
+  }
+
+  h2 {
+    @apply text-h2 sm:text-h1;
+  }
+
+  h3 {
+    @apply text-h3 sm:text-h2;
+  }
+
+  h4 {
+    @apply text-h4;
+  }
+
+  p {
+    @apply text-body;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-gold-500 ring-offset-2;
+  }
+
+  ::selection {
+    @apply bg-gold-200 text-navy-900;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold text-sm transition-all duration-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-gold-500 text-white hover:bg-gold-600 focus-visible:ring-gold-500 shadow-md hover:shadow-lg active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn bg-navy-800 text-white hover:bg-navy-700 focus-visible:ring-navy-700 shadow-md hover:shadow-lg active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-navy-800 text-navy-800 bg-transparent hover:bg-navy-800 hover:text-white focus-visible:ring-navy-700;
+  }
+
+  .btn-outline-gold {
+    @apply btn border-2 border-gold-500 text-gold-600 bg-transparent hover:bg-gold-500 hover:text-white focus-visible:ring-gold-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-navy-800 hover:bg-navy-50 focus-visible:ring-navy-700;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4 text-base;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden transition-all duration-200 hover:shadow-md;
+  }
+
+  .card-hover {
+    @apply card hover:-translate-y-1 hover:border-gold-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-full transition-colors;
+  }
+
+  .badge-navy {
+    @apply badge bg-navy-100 text-navy-800;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold-100 text-gold-700;
+  }
+
+  .badge-success {
+    @apply badge bg-success-100 text-success-700;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-600;
+  }
+
+  .badge-error {
+    @apply badge bg-error-100 text-error-700;
+  }
+
+  .badge-gray {
+    @apply badge bg-gray-100 text-gray-700;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 text-sm rounded-lg border border-gray-300 bg-white text-navy-900 placeholder:text-gray-400 transition-all duration-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .form-label {
+    @apply block text-sm font-semibold text-navy-800 mb-1.5;
+  }
+
+  .form-select {
+    @apply form-input appearance-none bg-no-repeat bg-right pr-10;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-size: 1.25em 1.25em;
+  }
+
+  .form-textarea {
+    @apply form-input resize-y min-h-[120px];
+  }
+
+  .section-title {
+    @apply text-center mb-12;
+  }
+
+  .section-title__eyebrow {
+    @apply inline-block text-sm font-bold tracking-widest uppercase text-gold-600 mb-3;
+  }
+
+  .section-title__heading {
+    @apply text-h2 sm:text-h1 font-display font-bold text-navy-900 mb-4;
+  }
+
+  .section-title__description {
+    @apply max-w-2xl mx-auto text-body-lg text-gray-600;
+  }
+
+  .container-page {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .table-base {
+    @apply w-full text-sm text-left border-collapse;
+  }
+
+  .table-base thead {
+    @apply bg-navy-50 text-navy-900;
+  }
+
+  .table-base th {
+    @apply px-4 py-3 font-semibold border-b-2 border-navy-100;
+  }
+
+  .table-base td {
+    @apply px-4 py-3 border-b border-gray-100;
+  }
+
+  .table-base tbody tr:hover {
+    @apply bg-gray-50;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-500 to-gold-600;
+  }
+
+  .bg-pattern-dots {
+    background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
