@@ -13,6 +13,12 @@ import {
   Medal,
   Languages,
   Sparkles,
+  Award,
+  CheckCircle2,
+  CalendarDays,
+  Handshake,
+  Rocket,
+  Building2,
 } from "lucide-react";
 
 const HIGHLIGHTS = [
@@ -47,6 +53,37 @@ const EVENTS = [
   { title: "Sports", icon: Medal },
   { title: "Cultural Activities", icon: Languages },
   { title: "Other Competitions", icon: Sparkles },
+];
+
+const ACHIEVEMENT_STATS = [
+  { label: "Institutions", value: "100+", icon: Building2 },
+  { label: "Students Reached", value: "5K+", icon: Users },
+  { label: "Events Conducted", value: "80+", icon: CalendarDays },
+  { label: "Certificates Awarded", value: "5K+", icon: Award },
+];
+
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    icon: Handshake,
+    title: "Institution Connects",
+    description:
+      "Schools and colleges reach out with their requirements and preferred event categories.",
+  },
+  {
+    step: "02",
+    icon: Rocket,
+    title: "Events Are Conducted",
+    description:
+      "Competitions are structured, communicated and executed smoothly with the institution.",
+  },
+  {
+    step: "03",
+    icon: Trophy,
+    title: "Talent Is Recognized",
+    description:
+      "Top performers and participants are honoured with certificates, awards and appreciation.",
+  },
 ];
 
 const TOP_PERFORMERS = [
@@ -199,6 +236,79 @@ export default function HomePage() {
                   <h3 className="text-sm font-semibold text-navy-900 leading-snug">
                     {e.title}
                   </h3>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-gradient-to-b from-white to-gray-50 text-navy-900">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            {ACHIEVEMENT_STATS.map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className="group relative flex flex-col items-center text-center rounded-2xl border border-gray-200 bg-white p-6 sm:p-7 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-md"
+                >
+                  <div className="inline-flex p-3 rounded-2xl bg-gold-50 text-gold-600 mb-4 transition-colors duration-300 group-hover:bg-gold-500 group-hover:text-white">
+                    <Icon size={24} aria-hidden="true" />
+                  </div>
+                  <div className="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-1.5 leading-none">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-gray-500">
+                    {stat.label}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white text-navy-900">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div className="text-center mb-12 sm:mb-14">
+            <span className="inline-block text-xs sm:text-sm font-extrabold tracking-[0.2em] uppercase text-gold-600 mb-3">
+              OUR PROCESS
+            </span>
+            <h2 className="inline-flex flex-col items-center text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold tracking-wide text-navy-900">
+              How We Work
+              <span className="mt-3 h-1 w-16 rounded-full bg-gold-500" aria-hidden="true" />
+            </h2>
+          </div>
+
+          <div className="relative grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div
+              className="hidden lg:block absolute top-[84px] left-[16.66%] right-[16.66%] h-0.5 bg-gradient-to-r from-gold-200 via-gold-400 to-gold-200"
+              aria-hidden="true"
+            />
+            {HOW_IT_WORKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="relative group"
+                >
+                  <div className="relative flex flex-col items-center text-center rounded-2xl border border-gray-200 bg-white p-7 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-lg">
+                    <div className="absolute -top-5 left-1/2 -translate-x-1/2 z-10">
+                      <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold-500 text-navy-900 font-extrabold text-sm shadow-md shadow-gold-500/25 ring-4 ring-white">
+                        {item.step}
+                      </div>
+                    </div>
+                    <div className="mt-4 inline-flex p-4 rounded-2xl bg-navy-50 text-navy-700 mb-5 transition-all duration-300 group-hover:bg-gold-50 group-hover:text-gold-600">
+                      <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
+                    </div>
+                    <h3 className="font-display font-bold text-xl text-navy-900 mb-2.5 leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
               );
             })}

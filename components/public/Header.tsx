@@ -73,14 +73,14 @@ export function Header() {
       className={cn(
         "sticky top-0 z-50 w-full border-b transition-all duration-300",
         scrolled
-          ? "bg-navy-900/95 backdrop-blur-md border-gold-500/20 shadow-[0_10px_40px_-12px_rgba(10,26,47,0.5)]"
-          : "bg-navy-900 border-white/10"
+          ? "bg-white/95 backdrop-blur-md border-[#CF8E27]/20 shadow-[0_10px_40px_-12px_rgba(2,17,42,0.12)]"
+          : "bg-white border-gray-200/80"
       )}
       role="banner"
     >
       <div className="container mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 sm:h-20 items-center justify-between gap-4">
-          <Logo href="/" size="md" inverse={true} />
+          <Logo href="/" size="md" inverse={false} />
 
           <nav
             className="hidden 2xl:flex items-center gap-1"
@@ -96,13 +96,13 @@ export function Header() {
                   className={cn(
                     "relative px-4 py-2 text-[15px] font-semibold rounded-lg transition-all duration-200",
                     active
-                      ? "text-gold-400 bg-gold-500/10"
-                      : "text-white/90 hover:text-gold-400 hover:bg-white/5"
+                      ? "text-[#CF8E27] bg-[#CF8E27]/10"
+                      : "text-[#02112A]/90 hover:text-[#CF8E27] hover:bg-[#02112A]/5"
                   )}
                 >
                   <span className="relative z-10">{link.label}</span>
                   {active && (
-                    <span className="absolute left-4 right-4 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500" />
+                    <span className="absolute left-4 right-4 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#CF8E27] to-[#E0A645]" />
                   )}
                 </Link>
               );
@@ -123,13 +123,13 @@ export function Header() {
                   className={cn(
                     "relative px-3 py-2 text-sm font-semibold rounded-lg transition-all duration-200",
                     active
-                      ? "text-gold-400 bg-gold-500/10"
-                      : "text-white/90 hover:text-gold-400 hover:bg-white/5"
+                      ? "text-[#CF8E27] bg-[#CF8E27]/10"
+                      : "text-[#02112A]/90 hover:text-[#CF8E27] hover:bg-[#02112A]/5"
                   )}
                 >
                   <span className="relative z-10">{link.label}</span>
                   {active && (
-                    <span className="absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500" />
+                    <span className="absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#CF8E27] to-[#E0A645]" />
                   )}
                 </Link>
               );
@@ -141,7 +141,7 @@ export function Header() {
               <Button
                 variant="primary"
                 size="sm"
-                className="!bg-gold-500 hover:!bg-gold-400 !text-navy-900 font-bold shadow-md shadow-gold-500/25 active:scale-[0.98] !px-5"
+                className="!bg-[#CF8E27] hover:!bg-[#B87A1F] !text-white font-bold shadow-md shadow-[#CF8E27]/25 active:scale-[0.98] !px-5"
               >
                 ENQUIRE NOW
               </Button>
@@ -150,7 +150,7 @@ export function Header() {
 
           <button
             type="button"
-            className="xl:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-white hover:text-gold-400 hover:bg-white/10 active:bg-white/15 transition-colors"
+            className="xl:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-[#02112A] hover:text-[#CF8E27] hover:bg-[#02112A]/5 active:bg-[#02112A]/10 transition-colors"
             onClick={handleToggle}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -171,7 +171,7 @@ export function Header() {
       <div
         id="mobile-navigation"
         className={cn(
-          "xl:hidden overflow-hidden border-t border-white/10 bg-navy-900/98 backdrop-blur-md",
+          "xl:hidden overflow-hidden border-t border-gray-200/80 bg-white/98 backdrop-blur-md",
           showMobile
             ? "transition-all duration-300 ease-out"
             : "hidden"
@@ -201,8 +201,8 @@ export function Header() {
                   className={cn(
                     "group flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl text-base sm:text-lg font-semibold transition-all duration-200",
                     active
-                      ? "bg-gold-500/15 text-gold-400 border-l-4 border-gold-400 pl-[13px] sm:pl-[17px]"
-                      : "text-white/92 hover:bg-white/5 hover:text-gold-400 border-l-4 border-transparent"
+                      ? "bg-[#CF8E27]/15 text-[#CF8E27] border-l-4 border-[#CF8E27] pl-[13px] sm:pl-[17px]"
+                      : "text-[#02112A]/92 hover:bg-[#02112A]/5 hover:text-[#CF8E27] border-l-4 border-transparent"
                   )}
                 >
                   <span>{link.label}</span>
@@ -210,7 +210,7 @@ export function Header() {
                     size={18}
                     className={cn(
                       "transition-all duration-200 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5",
-                      active ? "text-gold-400 opacity-100" : "text-white/70"
+                      active ? "text-[#CF8E27] opacity-100" : "text-[#02112A]/70"
                     )}
                     aria-hidden="true"
                   />
@@ -219,12 +219,12 @@ export function Header() {
             })}
           </nav>
 
-          <div className="mt-6 pt-5 border-t border-white/10">
+          <div className="mt-6 pt-5 border-t border-gray-200/80">
             <Link href="/contact" onClick={closeMobileMenu} className="block">
               <Button
                 variant="primary"
                 size="lg"
-                className="w-full !bg-gold-500 hover:!bg-gold-400 !text-navy-900 font-extrabold shadow-lg shadow-gold-500/25 tracking-wide"
+                className="w-full !bg-[#CF8E27] hover:!bg-[#B87A1F] !text-white font-extrabold shadow-lg shadow-[#CF8E27]/25 tracking-wide"
               >
                 ENQUIRE NOW
               </Button>

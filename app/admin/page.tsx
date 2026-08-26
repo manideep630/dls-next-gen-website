@@ -86,7 +86,7 @@ function statusBadgeClasses(status: string) {
 
 export default function AdminDashboardPage() {
   return (
-    <div className="fixed inset-0 z-50 flex min-h-screen w-full bg-gray-50 font-sans text-navy-800 antialiased">
+    <div className="flex min-h-full w-full bg-gray-50 font-sans text-navy-800 antialiased">
       <aside className="hidden w-60 flex-shrink-0 flex-col bg-navy-900 text-white lg:flex">
         <div className="flex h-16 items-center border-b border-navy-800 px-5">
           <Logo href="/admin" size="sm" inverse={true} />

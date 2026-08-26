@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo.jpeg",
+        url: "/logo.png",
         width: 1200,
         height: 630,
         alt: "DLS Next Gen Certificates",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "DLS Next Gen Certificates | Recognition & Achievement",
     description:
       "Explore sample participation, winner and appreciation certificates provided by DLS Next Gen.",
-    images: ["/logo.jpeg"],
+    images: ["/logo.png"],
   },
 };
 

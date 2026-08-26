@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo.jpeg",
+        url: "/logo.png",
         width: 1200,
         height: 630,
         alt: "DLS Next Gen Gallery",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "DLS Next Gen Gallery | Events & Activities",
     description:
       "Explore photos and videos from DLS Next Gen competitions, activities, awards and student achievements.",
-    images: ["/logo.jpeg"],
+    images: ["/logo.png"],
   },
 };
 

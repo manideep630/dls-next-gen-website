@@ -20,11 +20,23 @@ export function Logo({
 }: LogoProps) {
   const sizes: Record<
     NonNullable<LogoProps["size"]>,
-    { box: string; text: string; sub: string }
+    { width: string; text: string; sub: string }
   > = {
-    sm: { box: "h-9 w-9", text: "text-base", sub: "text-[10px]" },
-    md: { box: "h-12 w-12", text: "text-xl", sub: "text-xs" },
-    lg: { box: "h-16 w-16", text: "text-2xl", sub: "text-sm" },
+    sm: {
+      width: "w-[92px] sm:w-[98px] md:w-[104px]",
+      text: "text-base",
+      sub: "text-[10px]",
+    },
+    md: {
+      width: "w-[100px] sm:w-[115px] md:w-[128px] lg:w-[136px]",
+      text: "text-xl",
+      sub: "text-xs",
+    },
+    lg: {
+      width: "w-[115px] sm:w-[130px] md:w-[148px] lg:w-[160px]",
+      text: "text-2xl",
+      sub: "text-sm",
+    },
   };
 
   const titleColor = inverse ? "text-white" : "text-navy-900";
@@ -40,13 +52,14 @@ export function Logo({
         className
       )}
     >
-      <div className={cn("relative flex-shrink-0", sizes[size].box)}>
+      <div className={cn("relative flex-shrink-0", sizes[size].width)}>
         <Image
-          src="/logo.jpeg"
+          src="/logo.png"
           alt="DLS Next Gen"
-          fill
-          sizes={"(max-width: 768px) 36px, 48px"}
-          className="rounded-lg object-contain"
+          width={280}
+          height={80}
+          sizes={"(max-width: 768px) 100px, (max-width: 1024px) 120px, 140px"}
+          className="w-full h-auto object-contain"
           priority
         />
       </div>

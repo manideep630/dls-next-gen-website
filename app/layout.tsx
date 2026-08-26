@@ -38,7 +38,7 @@ export const metadata: Metadata = {
       "Competitions, activities and achievements for students and educational institutions.",
     images: [
       {
-        url: "/logo.jpeg",
+        url: "/logo.png",
         width: 1200,
         height: 630,
         alt: "DLS Next Gen",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "DLS Next Gen",
     description:
       "Competitions, activities and achievements for students and educational institutions.",
-    images: ["/logo.jpeg"],
+    images: ["/logo.png"],
   },
   robots: {
     index: true,
@@ -64,9 +64,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/logo.jpeg",
-    shortcut: "/logo.jpeg",
-    apple: "/logo.jpeg",
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
   },
   metadataBase: new URL("https://dlsnextgen.com"),
   alternates: {
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1a2f",
+  themeColor: "#02112A",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

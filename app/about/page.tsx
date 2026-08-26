@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,38 +11,11 @@ import {
   Trophy,
   Sparkles,
   CheckCircle2,
+  Shield,
+  Lightbulb,
+  HandHeart,
+  TrendingUp,
 } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "About DLS Next Gen",
-  description:
-    "Learn about DLS Next Gen and its student competitions, activities and recognition programs.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: "About DLS Next Gen",
-    description:
-      "Learn about DLS Next Gen and its student competitions, activities and recognition programs.",
-    url: "https://dlsnextgen.com/about",
-    type: "website",
-    images: [
-      {
-        url: "/logo.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "About DLS Next Gen",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About DLS Next Gen",
-    description:
-      "Learn about DLS Next Gen and its student competitions, activities and recognition programs.",
-    images: ["/logo.jpeg"],
-  },
-};
 
 const WHO_WE_ARE = [
   { icon: Users, title: "Student-first approach" },
@@ -85,6 +57,33 @@ const WHAT_WE_DO = [
   },
 ];
 
+const CORE_VALUES = [
+  {
+    icon: Shield,
+    title: "Integrity & Fair Play",
+    description:
+      "Upholding honest, transparent and fair competition standards across every event.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Inclusive Participation",
+    description:
+      "Designed so every student — regardless of background — can take part with confidence.",
+  },
+  {
+    icon: HandHeart,
+    title: "Constructive Recognition",
+    description:
+      "Rewarding effort, improvement and genuine participation alongside top performance.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Growth Mindset",
+    description:
+      "Every competition is framed as a learning step, not just a final result.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <div className="animate-fade-in">
@@ -92,6 +91,24 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(245,158,11,0.12),transparent_55%),radial-gradient(circle_at_0%_100%,rgba(245,158,11,0.08),transparent_50%)]" />
         <div className="absolute -right-24 top-10 bottom-10 w-1/3 hidden lg:block">
           <div className="absolute inset-0 translate-x-10 -skew-x-12 bg-gradient-to-l from-gold-500/15 via-gold-500/5 to-transparent" />
+          <svg
+            className="absolute inset-0 h-full w-full translate-x-4"
+            viewBox="0 0 400 600"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M120 0 L400 0 L400 600 L60 600 C110 470, 170 340, 110 210 C75 130, 110 60, 120 0 Z"
+              fill="url(#goldSweep)"
+            />
+            <defs>
+              <linearGradient id="goldSweep" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.22" />
+                <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
 
         <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -199,6 +216,44 @@ export default function AboutPage() {
                   <p className="text-sm text-gray-600 leading-relaxed">
                     {item.desc}
                   </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-navy-900 text-white border-y border-white/5">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <div className="text-center mb-12 sm:mb-14">
+            <span className="inline-block text-xs sm:text-sm font-extrabold tracking-[0.2em] uppercase text-gold-500 mb-3">
+              OUR FOUNDATION
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white leading-tight">
+              Core Values That Guide Us
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {CORE_VALUES.map((value) => {
+              const Icon = value.icon;
+              return (
+                <div
+                  key={value.title}
+                  className="group relative rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/40 hover:bg-white/[0.07]"
+                >
+                  <div className="absolute top-0 right-0 w-20 h-20 rounded-full bg-gold-500/5 blur-2xl pointer-events-none group-hover:bg-gold-500/10 transition-all duration-300" />
+                  <div className="relative">
+                    <div className="inline-flex p-3.5 rounded-2xl bg-gold-500/15 text-gold-400 border border-gold-500/20 mb-5 group-hover:bg-gold-500 group-hover:text-navy-900 transition-all duration-300">
+                      <Icon size={24} aria-hidden="true" />
+                    </div>
+                    <h3 className="font-display font-bold text-lg sm:text-xl text-white mb-2.5 leading-tight">
+                      {value.title}
+                    </h3>
+                    <p className="text-sm text-white/70 leading-relaxed">
+                      {value.description}
+                    </p>
+                  </div>
                 </div>
               );
             })}
