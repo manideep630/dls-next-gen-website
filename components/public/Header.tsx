@@ -83,7 +83,7 @@ export function Header() {
           <Logo href="/" size="md" inverse={false} />
 
           <nav
-            className="hidden 2xl:flex items-center gap-1"
+            className="hidden xl:flex items-center gap-1"
             aria-label="Main navigation"
           >
             {NAV_LINKS.map((link) => {
@@ -110,7 +110,7 @@ export function Header() {
           </nav>
 
           <nav
-            className="hidden xl:flex 2xl:hidden items-center gap-0.5"
+            className="hidden lg:flex xl:hidden items-center gap-0.5"
             aria-label="Main navigation"
           >
             {NAV_LINKS.map((link) => {
@@ -136,7 +136,7 @@ export function Header() {
             })}
           </nav>
 
-          <div className="hidden xl:flex items-center gap-3 pl-3">
+          <div className="hidden lg:flex items-center gap-3 pl-3">
             <Link href="/contact" className="inline-flex">
               <Button
                 variant="primary"
@@ -150,7 +150,7 @@ export function Header() {
 
           <button
             type="button"
-            className="xl:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-[#02112A] hover:text-[#CF8E27] hover:bg-[#02112A]/5 active:bg-[#02112A]/10 transition-colors"
+            className="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-[#02112A] hover:text-[#CF8E27] hover:bg-[#02112A]/5 active:bg-[#02112A]/10 transition-colors"
             onClick={handleToggle}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -171,7 +171,7 @@ export function Header() {
       <div
         id="mobile-navigation"
         className={cn(
-          "xl:hidden overflow-hidden border-t border-gray-200/80 bg-white/98 backdrop-blur-md",
+          "lg:hidden overflow-hidden border-t border-gray-200/80 bg-white/98 backdrop-blur-md",
           showMobile
             ? "transition-all duration-300 ease-out"
             : "hidden"

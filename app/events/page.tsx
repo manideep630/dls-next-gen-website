@@ -192,9 +192,9 @@ export default function EventsPage() {
               <div className="space-y-4">
                 <p className="text-body-lg text-gray-700 leading-relaxed">
                   DLS NEXT GEN provides different types of competitions and
-                  activities across educational levels — from schools through degree
-                  colleges. Each category is designed to be inclusive, engaging and
-                  meaningful for participants.
+                  activities across educational levels — from schools through
+                  undergraduate colleges. Each category is designed to be
+                  inclusive, engaging and meaningful for participants.
                 </p>
                 <p className="text-body-lg text-gray-700 leading-relaxed">
                   Whether a student prefers creativity, public speaking, knowledge, sports or

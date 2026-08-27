@@ -55,7 +55,7 @@ const enquiries = [
     date: "22 Aug 2025",
   },
   {
-    school: "DEF Degree College",
+    school: "DEF College",
     contact: "Suresh Reddy",
     phone: "9988776655",
     status: "Closed",

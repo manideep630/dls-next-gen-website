@@ -9,7 +9,6 @@ const TABS = [
   { id: "schools", label: "SCHOOLS" },
   { id: "intermediate", label: "INTERMEDIATE" },
   { id: "undergraduate", label: "UNDERGRADUATE" },
-  { id: "degree", label: "DEGREE" },
 ];
 
 const LEADERBOARD_DATA: Record<string, { sno: number; student: string; school: string }[]> = {
@@ -51,14 +50,6 @@ const LEADERBOARD_DATA: Record<string, { sno: number; student: string; school: s
     { sno: 6, student: "Ishani Kulkarni", school: "Fergusson College" },
     { sno: 7, student: "Kabir Saxena", school: "Ramjas College" },
     { sno: 8, student: "Anushka Bhansali", school: "Sophia College" },
-  ],
-  degree: [
-    { sno: 1, student: "Arjun Bhatt", school: "Indian Institute of Technology" },
-    { sno: 2, student: "Meera Iyer", school: "St. Xavier's College" },
-    { sno: 3, student: "Rohan Shah", school: "Christ University" },
-    { sno: 4, student: "Aishwarya Raj", school: "Mount Carmel College" },
-    { sno: 5, student: "Devansh Verma", school: "BITS Pilani" },
-    { sno: 6, student: "Kavya Menon", school: "Loyola College" },
   ],
 };
 
