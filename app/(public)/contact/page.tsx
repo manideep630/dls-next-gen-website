@@ -375,7 +375,7 @@ export default function ContactPage() {
                           id="phone"
                           type="tel"
                           autoComplete="tel"
-                          placeholder="e.g. +91 1234567890"
+                          placeholder="e.g. +91 12345 67890"
                           value={values.phone}
                           onChange={(e) => update("phone", e.target.value)}
                           onBlur={() => blur("phone")}

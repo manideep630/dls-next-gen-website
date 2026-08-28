@@ -10,7 +10,6 @@ import {
   Mic,
   Trophy,
   Sparkles,
-  CheckCircle2,
   Shield,
   Lightbulb,
   HandHeart,

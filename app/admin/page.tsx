@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect, useState, useTransition } from "react";
+import type { User } from "@supabase/supabase-js";
 import { Logo } from "@/components/public/Logo";
+import { Spinner } from "@/components/ui/Loading";
 import {
   LayoutDashboard,
   Layers,
@@ -12,17 +15,19 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { logout } from "@/app/admin/actions";
 
 const sidebarItems = [
-  { label: "Dashboard", icon: LayoutDashboard, active: true },
-  { label: "Event Categories", icon: Layers, active: false },
-  { label: "Leaderboard", icon: Trophy, active: false },
-  { label: "Gallery", icon: Images, active: false },
-  { label: "Certificates", icon: Award, active: false },
-  { label: "Enquiries", icon: Mail, active: false },
-  { label: "Website Content", icon: FileText, active: false },
-  { label: "Settings", icon: Settings, active: false },
-  { label: "Logout", icon: LogOut, active: false },
+  { label: "Dashboard", icon: LayoutDashboard, active: true, action: false },
+  { label: "Event Categories", icon: Layers, active: false, action: false },
+  { label: "Leaderboard", icon: Trophy, active: false, action: false },
+  { label: "Gallery", icon: Images, active: false, action: false },
+  { label: "Certificates", icon: Award, active: false, action: false },
+  { label: "Enquiries", icon: Mail, active: false, action: false },
+  { label: "Website Content", icon: FileText, active: false, action: false },
+  { label: "Settings", icon: Settings, active: false, action: false },
+  { label: "Logout", icon: LogOut, active: false, action: true },
 ];
 
 const stats = [
@@ -84,7 +89,53 @@ function statusBadgeClasses(status: string) {
   }
 }
 
+function getInitials(email: string | undefined | null): string {
+  if (!email) return "A";
+  const local = email.split("@")[0] || "";
+  if (!local) return email.charAt(0).toUpperCase();
+  const parts = local.split(/[._-]/).filter(Boolean);
+  if (parts.length >= 2) {
+    return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+  }
+  if (local.length >= 2) {
+    return (local.charAt(0) + local.charAt(local.length - 1)).toUpperCase();
+  }
+  return local.charAt(0).toUpperCase();
+}
+
 export default function AdminDashboardPage() {
+  const [user, setUser] = useState<User | null>(null);
+  const [loadingUser, setLoadingUser] = useState(true);
+  const [isLoggingOut, startLogout] = useTransition();
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const supabase = createClient();
+        const { data } = await supabase.auth.getUser();
+        if (!cancelled) {
+          setUser(data.user);
+        }
+      } catch {
+      } finally {
+        if (!cancelled) setLoadingUser(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const displayEmail = user?.email || "Admin";
+  const initials = getInitials(user?.email);
+
+  function handleLogout() {
+    startLogout(async () => {
+      await logout();
+    });
+  }
+
   return (
     <div className="flex min-h-full w-full bg-gray-50 font-sans text-navy-800 antialiased">
       <aside className="hidden w-60 flex-shrink-0 flex-col bg-navy-900 text-white lg:flex">
@@ -94,6 +145,27 @@ export default function AdminDashboardPage() {
         <nav className="flex-1 space-y-1 px-3 py-4">
           {sidebarItems.map((item) => {
             const Icon = item.icon;
+            if (item.action) {
+              return (
+                <button
+                  key={item.label}
+                  onClick={handleLogout}
+                  disabled={isLoggingOut}
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors disabled:opacity-60 ${
+                    item.active
+                      ? "bg-gold-500/10 text-gold-500"
+                      : "text-gray-300 hover:bg-navy-800 hover:text-white"
+                  }`}
+                >
+                  {isLoggingOut ? (
+                    <Spinner size="sm" className="h-5 w-5 flex-shrink-0" />
+                  ) : (
+                    <Icon className="h-5 w-5 flex-shrink-0" />
+                  )}
+                  <span>{item.label}</span>
+                </button>
+              );
+            }
             return (
               <a
                 key={item.label}
@@ -119,10 +191,10 @@ export default function AdminDashboardPage() {
           </h1>
           <div className="flex items-center gap-3">
             <span className="text-sm font-semibold text-navy-800">
-              Welcome, Admin
+              Welcome, {loadingUser ? "..." : displayEmail}
             </span>
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-sm font-bold text-white">
-              A
+              {loadingUser ? <Spinner size="sm" /> : initials}
             </div>
           </div>
         </header>
