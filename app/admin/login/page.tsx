@@ -141,7 +141,7 @@ export default function AdminLoginPage() {
             <ArrowLeft className="h-4 w-4" />
             <span>Return to website</span>
           </Link>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500" suppressHydrationWarning>
             © {new Date().getFullYear()} DLS Next Gen. All rights reserved.
           </p>
         </div>

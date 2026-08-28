@@ -52,8 +52,6 @@ const SOCIAL_LINKS = [
 ];
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="bg-navy-900 text-white border-t border-white/5">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -168,8 +166,8 @@ export function Footer() {
         </div>
 
         <div className="py-5 border-t border-white/10 text-center">
-          <p className="text-xs text-white/60">
-            &copy; {currentYear} DLS Next Gen. All rights reserved.
+          <p className="text-xs text-white/60" suppressHydrationWarning>
+            &copy; {new Date().getFullYear()} DLS Next Gen. All rights reserved.
           </p>
         </div>
       </div>
