@@ -23,6 +23,7 @@ import {
   MessageSquare,
   ChevronRight,
 } from "lucide-react";
+import { createEnquiry } from "@/app/admin/actions";
 
 const COMPETITION_OPTIONS: { value: string; label: string }[] = [
   { value: "", label: "Select One" },
@@ -136,9 +137,26 @@ export default function ContactPage() {
     setStatus("submitting");
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+      const res = await createEnquiry({
+        institution_name: values.schoolName,
+        contact_person: values.contactPerson,
+        phone: values.phone,
+        email: values.email,
+        location: values.location,
+        interested_competition: values.competition,
+        message: values.message,
+      });
 
-      const token = "DLS-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      if (!res.ok) {
+        console.error("Enquiry submission failed:", res.error);
+        setStatus("error");
+        return;
+      }
+
+      const idSegment = res.data?.id?.split("-")[0]?.toUpperCase() || 
+                        Math.random().toString(36).slice(2, 8).toUpperCase();
+      const token = "DLS-" + idSegment;
+      
       setSuccessToken(token);
       setStatus("success");
       setValues(EMPTY_FORM);
@@ -198,7 +216,7 @@ export default function ContactPage() {
 
               <h1
                 id="contact-hero-heading"
-                className="font-sans text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+                className="font-sans text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl text-white"
               >
                 <span className="block">Contact Us</span>
                 <span className="block text-gold-500 mt-2">Start Your Journey</span>
@@ -212,14 +230,16 @@ export default function ContactPage() {
 
               <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <a
-                  href="tel:+911234567890"
+                  href="tel:+917075220566"
+                  aria-label="Call DLS NEXT GEN"
                   className="inline-flex items-center justify-center rounded-md bg-gold-500 px-6 py-3 text-sm font-bold tracking-wide text-navy-900 shadow-md shadow-gold-500/20 transition hover:bg-gold-400 active:scale-[0.98]"
                 >
                   CALL NOW
                   <Phone size={16} className="ml-2" aria-hidden="true" />
                 </a>
                 <a
-                  href="mailto:info@dlsnextgen.com"
+                  href="mailto:workwithdlsnextgen@gmail.com"
+                  aria-label="Email DLS NEXT GEN"
                   className="inline-flex items-center justify-center rounded-md border-2 border-white/30 bg-transparent px-6 py-3 text-sm font-bold tracking-wide text-white transition hover:bg-white/10 hover:border-white/60 active:scale-[0.98]"
                 >
                   EMAIL US
@@ -231,12 +251,12 @@ export default function ContactPage() {
             <div className="lg:col-span-5 order-1 lg:order-2">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10">
                 <Image
-                  src="/images/contact-placeholder.svg"
-                  alt="Illustration representing contact and enquiry for institutions"
+                  src="/images/contact-hero.png"
+                  alt="Contact DLS Next Gen team to partner on student competitions and activities"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-contain p-6 sm:p-8"
+                  className="object-contain"
                 />
               </div>
             </div>
@@ -539,10 +559,11 @@ export default function ContactPage() {
                         Phone
                       </div>
                       <a
-                        href="tel:+911234567890"
+                        href="tel:+917075220566"
+                        aria-label="Call DLS NEXT GEN"
                         className="font-semibold text-navy-900 text-base leading-snug break-all hover:text-gold-600 transition-colors"
                       >
-                        +91 12345 67890
+                        7075220566
                       </a>
                     </div>
                   </li>
@@ -556,10 +577,11 @@ export default function ContactPage() {
                         Email
                       </div>
                       <a
-                        href="mailto:info@dlsnextgen.com"
+                        href="mailto:workwithdlsnextgen@gmail.com"
+                        aria-label="Email DLS NEXT GEN"
                         className="font-semibold text-navy-900 text-base leading-snug break-all hover:text-gold-600 transition-colors"
                       >
-                        info@dlsnextgen.com
+                        workwithdlsnextgen@gmail.com
                       </a>
                     </div>
                   </li>
@@ -573,11 +595,13 @@ export default function ContactPage() {
                         WhatsApp
                       </div>
                       <a
-                        href="#"
-                        onClick={(e) => e.preventDefault()}
+                        href="https://wa.me/917075220566"
+                        aria-label="Chat with DLS NEXT GEN on WhatsApp"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="font-semibold text-navy-900 text-base leading-snug break-all hover:text-gold-600 transition-colors"
                       >
-                        +91 12345 67890
+                        7075220566
                       </a>
                     </div>
                   </li>
@@ -590,12 +614,9 @@ export default function ContactPage() {
                       <div className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-0.5">
                         Location
                       </div>
-                      <div className="font-semibold text-navy-900 text-base leading-snug break-words">
-                        Hyderabad, Telangana, India
-                      </div>
-                      <p className="mt-1 text-xs text-gray-500">
-                        (Placeholder location — actual address to be added)
-                      </p>
+                      <span className="font-semibold text-navy-900 text-base leading-snug break-words">
+                        L.B. Nagar, Hyderabad
+                      </span>
                     </div>
                   </li>
                 </ul>
@@ -641,9 +662,10 @@ export default function ContactPage() {
 
                 <div className="flex items-center gap-3">
                   <a
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
-                    aria-label="Instagram"
+                    href="https://www.instagram.com/dlsnextgen?igsi=MTRlbGlkODdzbTN3aw=="
+                    aria-label="Visit DLS NEXT GEN Instagram"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-center w-12 h-12 rounded-full text-white transition-transform duration-200 hover:scale-105 shadow-md"
                     style={{ backgroundColor: "#E4405F" }}
                   >
@@ -651,9 +673,10 @@ export default function ContactPage() {
                   </a>
 
                   <a
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
-                    aria-label="YouTube"
+                    href="https://www.youtube.com/@dlsnextgen-s"
+                    aria-label="Visit DLS NEXT GEN YouTube"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-center w-12 h-12 rounded-full text-white transition-transform duration-200 hover:scale-105 shadow-md"
                     style={{ backgroundColor: "#FF0000" }}
                   >
@@ -661,9 +684,10 @@ export default function ContactPage() {
                   </a>
 
                   <a
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
-                    aria-label="Facebook"
+                    href="https://www.facebook.com/share/1LpeaeQqJd/"
+                    aria-label="Visit DLS NEXT GEN Facebook"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-center w-12 h-12 rounded-full text-white transition-transform duration-200 hover:scale-105 shadow-md"
                     style={{ backgroundColor: "#1877F2" }}
                   >
@@ -671,9 +695,10 @@ export default function ContactPage() {
                   </a>
 
                   <a
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
-                    aria-label="WhatsApp"
+                    href="https://wa.me/917075220566"
+                    aria-label="Chat with DLS NEXT GEN on WhatsApp"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-center w-12 h-12 rounded-full text-white transition-transform duration-200 hover:scale-105 shadow-md"
                     style={{ backgroundColor: "#25D366" }}
                   >
@@ -696,7 +721,7 @@ export default function ContactPage() {
                   Next Step
                 </span>
               </div>
-              <h2 className="mx-auto max-w-3xl font-sans text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+              <h2 className="mx-auto max-w-3xl font-sans text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl text-white">
                 Ready to Elevate Your <span className="text-gold-500">Students?</span>
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
@@ -706,7 +731,8 @@ export default function ContactPage() {
               </p>
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <a
-                  href="tel:+911234567890"
+                  href="tel:+917075220566"
+                  aria-label="Call DLS NEXT GEN"
                   className="inline-flex items-center justify-center rounded-md bg-gold-500 px-8 py-3.5 text-sm font-bold tracking-wide text-navy-900 shadow-md shadow-gold-500/20 transition hover:bg-gold-400 active:scale-[0.98]"
                 >
                   Speak With Our Team

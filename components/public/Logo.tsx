@@ -9,6 +9,7 @@ interface LogoProps {
   showText?: boolean;
   inverse?: boolean;
   className?: string;
+  priority?: boolean;
 }
 
 export function Logo({
@@ -17,6 +18,7 @@ export function Logo({
   showText = true,
   inverse = false,
   className,
+  priority = false,
 }: LogoProps) {
   const sizes: Record<
     NonNullable<LogoProps["size"]>,
@@ -60,7 +62,7 @@ export function Logo({
           height={80}
           sizes={"(max-width: 768px) 100px, (max-width: 1024px) 120px, 140px"}
           className="w-full h-auto object-contain"
-          priority
+          priority={priority}
         />
       </div>
       {showText && (

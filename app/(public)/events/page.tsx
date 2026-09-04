@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Trophy,
-  GraduationCap,
   Sparkles,
   Pencil,
   MessageSquare,
@@ -13,6 +12,8 @@ import {
   Star,
   CheckCircle2,
 } from "lucide-react";
+
+import { getPublicEventCategories } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "Events | Competitions & Activities",
@@ -45,56 +46,23 @@ export const metadata: Metadata = {
   },
 };
 
-const EVENT_CATEGORIES = [
-  {
-    icon: Pencil,
-    title: "Drawing Competition",
-    description:
-      "Encouraging creativity, imagination and artistic expression.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Debate Competition",
-    description:
-      "Building confidence, communication and thoughtful expression.",
-  },
-  {
-    icon: Brain,
-    title: "Quiz Competition",
-    description: "Promoting knowledge, curiosity and quick thinking.",
-  },
-  {
-    icon: FileText,
-    title: "Essay Competition",
-    description:
-      "Encouraging ideas, writing skills and thoughtful expression.",
-  },
-  {
-    icon: Mic,
-    title: "Elocution",
-    description:
-      "Developing public speaking, confidence and communication.",
-  },
-  {
-    icon: Trophy,
-    title: "Sports",
-    description:
-      "Encouraging teamwork, discipline and healthy competition.",
-  },
-  {
-    icon: Sparkles,
-    title: "Cultural Activities",
-    description: "Celebrating creativity, culture and student talent.",
-  },
-  {
-    icon: Star,
-    title: "Other Competitions",
-    description:
-      "Discover more activities designed to encourage participation and achievement.",
-  },
-] as const;
+const getCategoryIcon = (title: string) => {
+  const lower = (title || "").toLowerCase();
+  if (lower.includes("drawing") || lower.includes("art")) return Pencil;
+  if (lower.includes("debate")) return MessageSquare;
+  if (lower.includes("quiz") || lower.includes("knowledge")) return Brain;
+  if (lower.includes("essay") || lower.includes("writing")) return FileText;
+  if (lower.includes("elocution") || lower.includes("speak")) return Mic;
+  if (lower.includes("sport") || lower.includes("athletic")) return Trophy;
+  if (lower.includes("cultur") || lower.includes("music") || lower.includes("dance")) return Sparkles;
+  return Star;
+};
 
-export default function EventsPage() {
+export const revalidate = 60;
+
+export default async function EventsPage() {
+  const categories = await getPublicEventCategories();
+
   return (
     <>
       <section className="relative overflow-hidden bg-navy-900 text-white">
@@ -159,16 +127,19 @@ export default function EventsPage() {
             </div>
 
             <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-md">
-                <div className="absolute -inset-6 rounded-full bg-gradient-to-br from-gold-500/20 via-gold-500/5 to-transparent blur-2xl" />
-                <Image
-                  src="/images/event-placeholder.svg"
-                  alt="Students participating in competitions and activities"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                  priority
-                  className="object-contain drop-shadow-[0_25px_50px_rgba(245,158,11,0.25)]"
-                />
+              <div className="relative w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
+                <div className="absolute -inset-12 bg-[radial-gradient(ellipse_at_50%_45%,rgba(245,158,11,0.28),rgba(245,158,11,0.09)_45%,transparent_72%)] blur-3xl pointer-events-none" aria-hidden="true" />
+                <div className="absolute -inset-6 bg-[radial-gradient(circle_at_55%_38%,rgba(245,158,11,0.22),rgba(245,158,11,0.06)_55%,transparent_75%)] blur-2xl pointer-events-none" aria-hidden="true" />
+                <div className="relative w-full aspect-[3/4] [mask-image:radial-gradient(ellipse_92%_86%_at_55%_50%,rgba(0,0,0,1)_52%,rgba(0,0,0,0.9)_70%,rgba(0,0,0,0.5)_86%,transparent_97%)] [-webkit-mask-image:radial-gradient(ellipse_92%_86%_at_55%_50%,rgba(0,0,0,1)_52%,rgba(0,0,0,0.9)_70%,rgba(0,0,0,0.5)_86%,transparent_97%)]">
+                  <Image
+                    src="/images/event.png"
+                    alt="Students participating in DLS NEXT GEN competitions and activities"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    priority
+                    className="object-contain drop-shadow-[0_35px_70px_rgba(245,158,11,0.30)]"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -250,11 +221,11 @@ export default function EventsPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {EVENT_CATEGORIES.map((event) => {
-              const Icon = event.icon;
+            {categories.map((event) => {
+              const Icon = getCategoryIcon(event.title);
               return (
                 <div
-                  key={event.title}
+                  key={event.id}
                   className="group rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-md"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-50 text-gold-600 mb-4 transition group-hover:bg-gold-500 group-hover:text-white">

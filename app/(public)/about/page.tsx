@@ -143,16 +143,19 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto aspect-square w-full max-w-md">
-                <div className="absolute -inset-6 rounded-full bg-gradient-to-br from-gold-500/20 via-gold-500/5 to-transparent blur-2xl" />
-                <Image
-                  src="/images/about-placeholder.svg"
-                  alt="About DLS Next Gen"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                  priority
-                  className="object-contain drop-shadow-[0_25px_50px_rgba(245,158,11,0.25)]"
-                />
+              <div className="relative w-full max-w-md mx-auto lg:mx-0 lg:ml-auto">
+                <div className="absolute -inset-12 bg-[radial-gradient(ellipse_at_50%_45%,rgba(245,158,11,0.28),rgba(245,158,11,0.09)_45%,transparent_72%)] blur-3xl pointer-events-none" aria-hidden="true" />
+                <div className="absolute -inset-6 bg-[radial-gradient(circle_at_55%_38%,rgba(245,158,11,0.22),rgba(245,158,11,0.06)_55%,transparent_75%)] blur-2xl pointer-events-none" aria-hidden="true" />
+                <div className="relative w-full aspect-[3/4] [mask-image:radial-gradient(ellipse_92%_86%_at_55%_50%,rgba(0,0,0,1)_52%,rgba(0,0,0,0.9)_70%,rgba(0,0,0,0.5)_86%,transparent_97%)] [-webkit-mask-image:radial-gradient(ellipse_92%_86%_at_55%_50%,rgba(0,0,0,1)_52%,rgba(0,0,0,0.9)_70%,rgba(0,0,0,0.5)_86%,transparent_97%)]">
+                  <Image
+                    src="/images/about.jpeg"
+                    alt="About DLS Next Gen — empowering students through competitions and recognition"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    priority
+                    className="object-contain drop-shadow-[0_35px_70px_rgba(245,158,11,0.30)]"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -260,11 +263,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-gray-50 pb-16 sm:pb-20">
+      <section className="bg-gray-50 py-16 sm:py-20">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl bg-navy-900 px-8 py-12 sm:px-12 sm:py-14 text-white shadow-xl">
-            <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
-              <div className="lg:col-span-8">
+            <div className="relative flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
+              <div className="w-full lg:w-[55%] flex flex-col justify-center">
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
                   <span className="block text-gold-500">
                     BRING MEANINGFUL COMPETITIONS
@@ -284,15 +287,17 @@ export default function AboutPage() {
                   </Link>
                 </div>
               </div>
-              <div className="lg:col-span-4 relative hidden sm:block">
-                <div className="relative h-44 w-full opacity-90">
-                  <Image
-                    src="/images/about-placeholder.svg"
-                    alt="Institution engagement"
-                    fill
-                    sizes="(max-width: 1024px) 300px, 360px"
-                    className="object-contain"
-                  />
+              <div className="w-full lg:w-[40%] flex justify-center lg:justify-end">
+                <div className="relative flex items-center justify-center w-full max-w-[320px] sm:max-w-[360px] rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6 backdrop-blur-sm">
+                  <div className="relative aspect-[4/3] w-full opacity-90">
+                    <Image
+                      src="/images/about-placeholder.svg"
+                      alt="Institution engagement"
+                      fill
+                      sizes="(max-width: 1024px) 320px, 360px"
+                      className="object-contain drop-shadow-md"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

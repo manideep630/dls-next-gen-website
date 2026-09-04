@@ -29,7 +29,7 @@ const CERTIFICATES: {
     id: "participation",
     title: "Participation Certificate",
     tagline: "For Every Participant",
-    image: "/images/certificate-placeholder.svg",
+    image: "/images/Participation.jpeg",
     description:
       "Recognises sincere effort and active participation of every student taking part in DLS NEXT GEN competitions and activities.",
     features: [
@@ -44,7 +44,7 @@ const CERTIFICATES: {
     id: "winner",
     title: "Winner Certificate",
     tagline: "For Top Performers",
-    image: "/images/certificate-placeholder.svg",
+    image: "/images/winner.jpeg",
     description:
       "Honours the highest achievers with a distinguished certificate that marks their placement in the competition rankings.",
     features: [
@@ -59,7 +59,7 @@ const CERTIFICATES: {
     id: "appreciation",
     title: "Appreciation Certificate",
     tagline: "For Special Recognition",
-    image: "/images/certificate-placeholder.svg",
+    image: "/images/appreciation.jpeg",
     description:
       "Acknowledges students, volunteers or institutions that demonstrate exceptional support, creativity or outstanding contribution.",
     features: [
@@ -165,12 +165,12 @@ export default function CertificatesPage() {
                 <div className="absolute -inset-6 rounded-full bg-gradient-to-br from-gold-500/20 via-gold-500/5 to-transparent blur-2xl" />
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-white shadow-xl rotate-[-2deg]">
                   <Image
-                    src="/images/certificate-placeholder.svg"
-                    alt="Sample certificate preview representing DLS Next Gen awards"
+                    src="/images/appreciation.jpeg"
+                    alt="Appreciation certificate sample representing DLS Next Gen awards"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
               </div>
@@ -234,7 +234,8 @@ export default function CertificatesPage() {
                         alt={`${cert.title} sample design`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        loading="lazy"
+                        className="object-contain transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     </div>
 
@@ -312,7 +313,7 @@ export default function CertificatesPage() {
               <div className="lg:col-span-4 relative hidden sm:block">
                 <div className="relative h-44 w-full opacity-90">
                   <Image
-                    src="/images/certificate-placeholder.svg"
+                    src="/images/appreciation.jpeg"
                     alt="Certificate representing recognition and achievement"
                     fill
                     sizes="(max-width: 1024px) 300px, 360px"
@@ -352,7 +353,7 @@ export default function CertificatesPage() {
                 alt={`${activeCert.title} — high-resolution sample preview`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 1024px"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
             <div className="mt-5 sm:mt-6 text-center max-w-2xl mx-auto">

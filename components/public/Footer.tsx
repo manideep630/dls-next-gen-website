@@ -26,26 +26,26 @@ const USEFUL_LINKS = [
 
 const SOCIAL_LINKS = [
   {
-    href: "https://instagram.com",
-    label: "Instagram",
+    href: "https://www.instagram.com/dlsnextgen?igsi=MTRlbGlkODdzbTN3aw==",
+    label: "Visit DLS NEXT GEN Instagram",
     icon: Instagram,
     hover: "hover:bg-[#E4405F]",
   },
   {
-    href: "https://youtube.com",
-    label: "YouTube",
+    href: "https://www.youtube.com/@dlsnextgen-s",
+    label: "Visit DLS NEXT GEN YouTube",
     icon: Youtube,
     hover: "hover:bg-[#FF0000]",
   },
   {
-    href: "https://facebook.com",
-    label: "Facebook",
+    href: "https://www.facebook.com/share/1LpeaeQqJd/",
+    label: "Visit DLS NEXT GEN Facebook",
     icon: Facebook,
     hover: "hover:bg-[#1877F2]",
   },
   {
-    href: "https://whatsapp.com",
-    label: "WhatsApp",
+    href: "https://wa.me/917075220566",
+    label: "Chat with DLS NEXT GEN on WhatsApp",
     icon: MessageCircle,
     hover: "hover:bg-[#25D366]",
   },
@@ -109,20 +109,22 @@ export function Footer() {
             <ul className="space-y-4" aria-label="Contact information">
               <li>
                 <a
-                  href="tel:+911234567890"
+                  href="tel:+917075220566"
+                  aria-label="Call DLS NEXT GEN"
                   className="flex items-center gap-3 text-sm text-white/80 transition-colors hover:text-gold-500"
                 >
                   <Phone size={16} className="text-gold-500 flex-shrink-0" aria-hidden="true" />
-                  +91 1234567890
+                  7075220566
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:info@dlsnextgen.com"
+                  href="mailto:workwithdlsnextgen@gmail.com"
+                  aria-label="Email DLS NEXT GEN"
                   className="flex items-center gap-3 text-sm text-white/80 transition-colors hover:text-gold-500"
                 >
                   <Mail size={16} className="text-gold-500 flex-shrink-0" aria-hidden="true" />
-                  info@dlsnextgen.com
+                  workwithdlsnextgen@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -132,7 +134,7 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <span className="text-sm text-white/80 leading-relaxed">
-                  Hyderabad, Telangana, India
+                  L.B. Nagar, Hyderabad
                 </span>
               </li>
             </ul>
